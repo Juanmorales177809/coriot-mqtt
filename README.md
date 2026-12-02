@@ -21,7 +21,7 @@ CoriotMQTT/
 - Arduino IDE 2.x.
 - Placa ESP32 instalada desde el gestor de tarjetas.
 - Biblioteca **PubSubClient** de Nick O'Leary.
-- **ArduinoJson**, solo para `EjemploRecibirComandos`.
+- **ArduinoJson**, para los ejemplos de telemetría y comandos.
 
 ## Instalación en Arduino IDE
 
@@ -64,7 +64,17 @@ CoriotMQTT/
 5. Selecciona tu placa ESP32 y el puerto en **Herramientas**, pulsa **Subir**
    y abre el monitor serial a `115200` baudios.
 
-El ejemplo publica `{"valor":42}` una vez en `prueba/datos`.
+El ejemplo publica periódicamente telemetría CORIOT en
+`coriot/{APPLICATION_CODE}/{DATA_TYPE}`.
+
+Debes reemplazar `APPLICATION_CODE` por el código de la aplicación creado en
+la plataforma y `DEVICE_CODE` por el código exacto del dispositivo registrado
+en esa aplicación. `DATA_TYPE` identifica el tipo de telemetría, por ejemplo
+`agua_calidad`. El dispositivo se identifica mediante `DEVICE_CODE` dentro del
+JSON publicado.
+
+Las mediciones de ejemplo (`water_ph` y `water_turb`) deben reemplazarse por
+las lecturas reales de los sensores.
 
 ## Uso básico
 
